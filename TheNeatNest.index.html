@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Neat Nest — Home Organization & Amazon Finds</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #faf7f2;
+    --beige: #f0e9de;
+    --blush: #f2d9d0;
+    --rose: #c9877a;
+    --brown: #7a5c4f;
+    --dark: #2e2118;
+    --text: #4a3728;
+    --light-text: #9a8070;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--cream);
+    font-family: 'Jost', sans-serif;
+    color: var(--text);
+  }
+
+  /* ── TOP BAR ── */
+  .topbar {
+    background: var(--blush);
+    text-align: center;
+    padding: 10px;
+    font-size: 13px;
+    letter-spacing: 1.5px;
+    color: var(--brown);
+    text-transform: uppercase;
+  }
+
+  /* ── HEADER ── */
+  header {
+    background: var(--cream);
+    border-bottom: 1px solid #e8ddd4;
+    padding: 24px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  .logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    color: var(--dark);
+    text-decoration: none;
+    letter-spacing: 0.5px;
+  }
+
+  .logo span {
+    color: var(--rose);
+    font-style: italic;
+  }
+
+  nav a {
+    text-decoration: none;
+    color: var(--text);
+    font-size: 13px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-left: 32px;
+    transition: color 0.2s;
+  }
+
+  nav a:hover { color: var(--rose); }
+
+  /* ── HERO ── */
+  .hero {
+    background: linear-gradient(135deg, var(--beige) 0%, var(--blush) 100%);
+    padding: 80px 40px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    width: 400px; height: 400px;
+    background: rgba(201,135,122,0.1);
+    border-radius: 50%;
+    top: -100px; right: -100px;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    width: 300px; height: 300px;
+    background: rgba(240,233,222,0.5);
+    border-radius: 50%;
+    bottom: -80px; left: -80px;
+  }
+
+  .hero-tag {
+    display: inline-block;
+    background: var(--rose);
+    color: white;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 6px 18px;
+    border-radius: 20px;
+    margin-bottom: 20px;
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(36px, 6vw, 64px);
+    color: var(--dark);
+    line-height: 1.2;
+    margin-bottom: 20px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero h1 em {
+    color: var(--rose);
+    font-style: italic;
+  }
+
+  .hero p {
+    font-size: 16px;
+    color: var(--light-text);
+    max-width: 500px;
+    margin: 0 auto 32px;
+    line-height: 1.7;
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero-btn {
+    display: inline-block;
+    background: var(--dark);
+    color: white;
+    padding: 14px 36px;
+    border-radius: 40px;
+    text-decoration: none;
+    font-size: 13px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    transition: background 0.3s, transform 0.2s;
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero-btn:hover {
+    background: var(--rose);
+    transform: translateY(-2px);
+  }
+
+  /* ── CATEGORIES ── */
+  .categories {
+    padding: 60px 40px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .section-label {
+    text-align: center;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--rose);
+    margin-bottom: 12px;
+  }
+
+  .section-title {
+    text-align: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 36px;
+    color: var(--dark);
+    margin-bottom: 40px;
+  }
+
+  .cat-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 16px;
+  }
+
+  .cat-card {
+    background: white;
+    border-radius: 16px;
+    padding: 28px 16px;
+    text-align: center;
+    cursor: pointer;
+    transition: transform 0.3s, box-shadow 0.3s;
+    border: 1px solid #f0e9de;
+  }
+
+  .cat-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 16px 40px rgba(122,92,79,0.12);
+  }
+
+  .cat-icon {
+    font-size: 36px;
+    margin-bottom: 12px;
+    display: block;
+  }
+
+  .cat-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 15px;
+    color: var(--dark);
+    margin-bottom: 6px;
+  }
+
+  .cat-card p {
+    font-size: 12px;
+    color: var(--light-text);
+  }
+
+  /* ── FEATURED POST ── */
+  .featured {
+    background: var(--beige);
+    padding: 60px 40px;
+  }
+
+  .featured-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+  }
+
+  .featured-img {
+    background: linear-gradient(135deg, var(--blush), var(--beige));
+    border-radius: 24px;
+    height: 420px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 100px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .featured-img::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, transparent 60%, rgba(46,33,24,0.1));
+    border-radius: 24px;
+  }
+
+  .featured-badge {
+    display: inline-block;
+    background: var(--rose);
+    color: white;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 5px 14px;
+    border-radius: 20px;
+    margin-bottom: 16px;
+  }
+
+  .featured-content h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px;
+    color: var(--dark);
+    line-height: 1.3;
+    margin-bottom: 16px;
+  }
+
+  .featured-content p {
+    font-size: 15px;
+    color: var(--light-text);
+    line-height: 1.8;
+    margin-bottom: 28px;
+  }
+
+  .read-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--rose);
+    font-size: 13px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    text-decoration: none;
+    border-bottom: 1px solid var(--rose);
+    padding-bottom: 4px;
+    transition: gap 0.2s;
+  }
+
+  .read-btn:hover { gap: 14px; }
+
+  /* ── BLOG GRID ── */
+  .blog-section {
+    padding: 60px 40px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .blog-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 28px;
+    margin-top: 40px;
+  }
+
+  .blog-card {
+    background: white;
+    border-radius: 20px;
+    overflow: hidden;
+    transition: transform 0.3s, box-shadow 0.3s;
+    border: 1px solid #f0e9de;
+  }
+
+  .blog-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 50px rgba(122,92,79,0.12);
+  }
+
+  .card-img {
+    height: 200px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 64px;
+  }
+
+  .card-img.kitchen { background: linear-gradient(135deg, #fde8d8, #fdf0e8); }
+  .card-img.fridge  { background: linear-gradient(135deg, #d8edf5, #e8f4fb); }
+  .card-img.closet  { background: linear-gradient(135deg, #f5d8e8, #fbe8f0); }
+  .card-img.bathroom{ background: linear-gradient(135deg, #d8f5e8, #e8fbf0); }
+  .card-img.desk    { background: linear-gradient(135deg, #f5f0d8, #fdfae8); }
+  .card-img.pantry  { background: linear-gradient(135deg, #e8d8f5, #f0e8fb); }
+
+  .card-body { padding: 24px; }
+
+  .card-tag {
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--rose);
+    margin-bottom: 10px;
+    display: block;
+  }
+
+  .card-body h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    color: var(--dark);
+    margin-bottom: 10px;
+    line-height: 1.4;
+  }
+
+  .card-body p {
+    font-size: 13px;
+    color: var(--light-text);
+    line-height: 1.7;
+    margin-bottom: 16px;
+  }
+
+  .card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .card-date { font-size: 12px; color: var(--light-text); }
+
+  .amazon-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: #ff9900;
+    color: white;
+    font-size: 10px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 10px;
+    font-weight: 500;
+  }
+
+  /* ── NEWSLETTER ── */
+  .newsletter {
+    background: var(--dark);
+    padding: 80px 40px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .newsletter::before {
+    content: '🏠';
+    position: absolute;
+    font-size: 200px;
+    opacity: 0.05;
+    top: -20px;
+    left: -20px;
+  }
+
+  .newsletter h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 40px;
+    color: white;
+    margin-bottom: 12px;
+  }
+
+  .newsletter h2 em { color: var(--blush); font-style: italic; }
+
+  .newsletter p {
+    color: rgba(255,255,255,0.6);
+    font-size: 15px;
+    margin-bottom: 32px;
+  }
+
+  .subscribe-form {
+    display: flex;
+    gap: 12px;
+    max-width: 440px;
+    margin: 0 auto;
+    justify-content: center;
+  }
+
+  .subscribe-form input {
+    flex: 1;
+    padding: 14px 20px;
+    border-radius: 40px;
+    border: none;
+    background: rgba(255,255,255,0.1);
+    color: white;
+    font-family: 'Jost', sans-serif;
+    font-size: 14px;
+    outline: none;
+  }
+
+  .subscribe-form input::placeholder { color: rgba(255,255,255,0.4); }
+
+  .subscribe-form button {
+    padding: 14px 28px;
+    border-radius: 40px;
+    border: none;
+    background: var(--rose);
+    color: white;
+    font-family: 'Jost', sans-serif;
+    font-size: 13px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+    white-space: nowrap;
+  }
+
+  .subscribe-form button:hover {
+    background: #b57268;
+    transform: scale(1.04);
+  }
+
+  /* ── PINTEREST CTA ── */
+  .pinterest-cta {
+    background: var(--blush);
+    padding: 50px 40px;
+    text-align: center;
+  }
+
+  .pinterest-cta p {
+    font-size: 14px;
+    color: var(--brown);
+    margin-bottom: 16px;
+    letter-spacing: 0.5px;
+  }
+
+  .pinterest-cta h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    color: var(--dark);
+    margin-bottom: 20px;
+  }
+
+  .pin-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: #e60023;
+    color: white;
+    padding: 14px 32px;
+    border-radius: 40px;
+    text-decoration: none;
+    font-size: 14px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    transition: background 0.2s, transform 0.2s;
+  }
+
+  .pin-btn:hover {
+    background: #c0001e;
+    transform: translateY(-2px);
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--dark);
+    color: rgba(255,255,255,0.5);
+    padding: 40px;
+    text-align: center;
+    font-size: 13px;
+  }
+
+  footer .footer-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    color: white;
+    margin-bottom: 12px;
+  }
+
+  footer .footer-logo span { color: var(--blush); font-style: italic; }
+
+  footer p { margin-bottom: 8px; }
+
+  footer .disclaimer {
+    font-size: 11px;
+    opacity: 0.5;
+    max-width: 500px;
+    margin: 16px auto 0;
+    line-height: 1.6;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    header { padding: 16px 20px; }
+    nav { display: none; }
+    .hero { padding: 60px 20px; }
+    .categories { padding: 40px 20px; }
+    .featured { padding: 40px 20px; }
+    .featured-inner { grid-template-columns: 1fr; gap: 30px; }
+    .featured-img { height: 240px; }
+    .blog-section { padding: 40px 20px; }
+    .newsletter { padding: 60px 20px; }
+    .subscribe-form { flex-direction: column; }
+    .pinterest-cta { padding: 40px 20px; }
+    footer { padding: 30px 20px; }
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero h1, .hero p, .hero-btn {
+    animation: fadeUp 0.7s ease both;
+  }
+
+  .hero p    { animation-delay: 0.15s; }
+  .hero-btn  { animation-delay: 0.3s; }
+</style>
+</head>
+<body>
+
+<!-- Top Bar -->
+<div class="topbar">✨ New Amazon Finds Every Week — Home Organization & Decor</div>
+
+<!-- Header -->
+<header>
+  <a href="#" class="logo">The Neat <span>Nest</span></a>
+  <nav>
+    <a href="#">Home</a>
+    <a href="#">Kitchen</a>
+    <a href="#">Bedroom</a>
+    <a href="#">Bathroom</a>
+    <a href="#">Amazon Finds</a>
+    <a href="#">About</a>
+  </nav>
+</header>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="hero-tag">✨ Home Organization Blog</div>
+  <h1>Your Home,<br><em>Beautifully</em> Organized</h1>
+  <p>Discover the best Amazon finds for home organization — curated with love for cozy, aesthetic, and clutter-free living.</p>
+  <a href="#" class="hero-btn">Shop Amazon Finds →</a>
+</section>
+
+<!-- Categories -->
+<section class="categories">
+  <p class="section-label">Browse by Room</p>
+  <h2 class="section-title">What Are You Organizing?</h2>
+  <div class="cat-grid">
+    <div class="cat-card"><span class="cat-icon">🍳</span><h3>Kitchen</h3><p>Cabinets & Pantry</p></div>
+    <div class="cat-card"><span class="cat-icon">🛏️</span><h3>Bedroom</h3><p>Closet & Drawers</p></div>
+    <div class="cat-card"><span class="cat-icon">🛁</span><h3>Bathroom</h3><p>Counters & Shelves</p></div>
+    <div class="cat-card"><span class="cat-icon">🧊</span><h3>Fridge</h3><p>Storage & Bins</p></div>
+    <div class="cat-card"><span class="cat-icon">💼</span><h3>Office</h3><p>Desk & Cables</p></div>
+    <div class="cat-card"><span class="cat-icon">🌿</span><h3>Living Room</h3><p>Decor & Storage</p></div>
+  </div>
+</section>
+
+<!-- Featured Post -->
+<section class="featured">
+  <div class="featured-inner">
+    <div class="featured-img">🗂️</div>
+    <div class="featured-content">
+      <span class="featured-badge">⭐ Most Popular</span>
+      <h2>10 Home Organization Products You Need from Amazon</h2>
+      <p>Transform every room in your home with these game-changing Amazon finds. From drawer organizers to fridge bins — these are the products thousands of people are obsessing over right now.</p>
+      <a href="#" class="read-btn">Read the Full List →</a>
+    </div>
+  </div>
+</section>
+
+<!-- Blog Posts Grid -->
+<section class="blog-section">
+  <p class="section-label">Latest Posts</p>
+  <h2 class="section-title">Fresh From The Nest</h2>
+  <div class="blog-grid">
+
+    <div class="blog-card">
+      <div class="card-img kitchen">🍳</div>
+      <div class="card-body">
+        <span class="card-tag">Kitchen</span>
+        <h3>10 Kitchen Organization Hacks That Will Change Your Life</h3>
+        <p>These affordable Amazon finds will turn your messy kitchen into a Pinterest-worthy space in one weekend.</p>
+        <div class="card-footer">
+          <span class="card-date">May 2024</span>
+          <span class="amazon-tag">🛒 Amazon</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="blog-card">
+      <div class="card-img fridge">🧊</div>
+      <div class="card-body">
+        <span class="card-tag">Fridge</span>
+        <h3>How to Organize Your Fridge Like a Pro — Amazon Finds</h3>
+        <p>Clear bins, stackable containers, and lazy susans — here's exactly what you need for a perfectly organized fridge.</p>
+        <div class="card-footer">
+          <span class="card-date">May 2024</span>
+          <span class="amazon-tag">🛒 Amazon</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="blog-card">
+      <div class="card-img closet">👗</div>
+      <div class="card-body">
+        <span class="card-tag">Bedroom</span>
+        <h3>Dream Closet Organization Ideas from Amazon Under $50</h3>
+        <p>You don't need a huge budget to have a beautiful closet. These Amazon finds will completely transform your space.</p>
+        <div class="card-footer">
+          <span class="card-date">April 2024</span>
+          <span class="amazon-tag">🛒 Amazon</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="blog-card">
+      <div class="card-img bathroom">🛁</div>
+      <div class="card-body">
+        <span class="card-tag">Bathroom</span>
+        <h3>Amazon Bathroom Decor Finds That Look Luxury</h3>
+        <p>Affordable bathroom organizers and decor that will make your space look like a 5-star hotel bathroom.</p>
+        <div class="card-footer">
+          <span class="card-date">April 2024</span>
+          <span class="amazon-tag">🛒 Amazon</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="blog-card">
+      <div class="card-img desk">💻</div>
+      <div class="card-body">
+        <span class="card-tag">Office</span>
+        <h3>Best Desk Organization Products for Work from Home</h3>
+        <p>Keep your workspace clean and aesthetic with these top-rated Amazon desk organizers and cable management finds.</p>
+        <div class="card-footer">
+          <span class="card-date">March 2024</span>
+          <span class="amazon-tag">🛒 Amazon</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="blog-card">
+      <div class="card-img pantry">🥫</div>
+      <div class="card-body">
+        <span class="card-tag">Pantry</span>
+        <h3>How to Create an Aesthetic Pantry on a Budget</h3>
+        <p>Labels, matching containers, and smart storage — here's how to create that viral pantry look without spending a fortune.</p>
+        <div class="card-footer">
+          <span class="card-date">March 2024</span>
+          <span class="amazon-tag">🛒 Amazon</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- Newsletter -->
+<section class="newsletter">
+  <h2>Get Weekly <em>Amazon Finds</em></h2>
+  <p>New home organization deals & ideas delivered to your inbox every week</p>
+  <div class="subscribe-form">
+    <input type="email" placeholder="your@email.com">
+    <button>Subscribe</button>
+  </div>
+</section>
+
+<!-- Pinterest CTA -->
+<section class="pinterest-cta">
+  <p>📌 Follow us for daily inspiration</p>
+  <h3>Find Us on Pinterest</h3>
+  <a href="#" class="pin-btn">📌 Follow @TheNeatNest</a>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="footer-logo">The Neat <span>Nest</span></div>
+  <p>Home Organization · Amazon Finds · Cozy Living</p>
+  <p class="disclaimer">* This blog contains affiliate links. As an Amazon Associate I earn from qualifying purchases. This means I may earn a small commission at no extra cost to you.</p>
+</footer>
+
+</body>
+  </html>
